@@ -1,0 +1,19 @@
+{
+  "01_menu-depuracion.png": {"es": "Menú depuración", "en": "Debug menu"},
+  "02_visor-escenario.png": {"es": "Visor escenario", "en": "Stage viewer"},
+  "03_visor-opening-3d.png": {"es": "Visor opening 3D", "en": "3D opening viewer"},
+  "04_filtro-ps1-antes-halo.png": {"es": "Filtro PS1, antes de arreglar el halo", "en": "PS1 filter, before the halo fix"},
+  "05_filtro-ps1-despues.png": {"es": "Filtro PS1 después", "en": "PS1 filter, after"},
+  "06_muelle-iluminacion.png": {"es": "Muelle iluminación", "en": "Dock lighting"},
+  "07_muelle-tunel.png": {"es": "Muelle túnel", "en": "Dock tunnel"},
+  "08_muelle-primer-plano.png": {"es": "Muelle primer plano", "en": "Dock close-up"},
+  "09_reproductor-video.png": {"es": "Reproductor vídeo", "en": "Video player"},
+  "10_visor-codec.png": {"es": "Visor códec", "en": "Codec viewer"},
+  "11_cinematica-subtitulos.png": {"es": "Cinemática subtítulos", "en": "Cutscene with subtitles"},
+  "wtf_01_cuellos-rotos.png": {"es": "Cuellos rotos", "en": "Broken necks"},
+  "wtf_02_cabeza-flotante.png": {"es": "Cabeza flotante", "en": "Floating head"},
+  "wtf_03_bloque-rojo.png": {"es": "Bloque rojo", "en": "Red block"},
+  "wtf_04_camara-en-la-pared.png": {"es": "Cámara en la pared", "en": "Camera stuck in the wall"},
+  "wtf_05_prueba-deformacion.png": {"es": "Prueba deformación", "en": "Deformation test"},
+  "wtf_06_silueta-roja.png": {"es": "Silueta roja", "en": "Red silhouette"}
+}

@@ -1,3 +1,5 @@
+**Español** · [English](README.en.md)
+
 # Una IA local intentando portar un clásico de PS1 a Godot
 
 <p align="center">
@@ -24,7 +26,7 @@ El humano escribe pocos prompts (11 en todo el Día 1) y el modelo hace el resto
 
 | Día | Fecha | Horas de modelo | Lo más destacado |
 |---|---|---:|---|
-| [Día 1](entradas/2026-12-06_dia-1.md) | 04/12 → 06/12/2026 | ~37 h | Extrae los discos, saca escenarios, vídeos y códec a Godot... y se pasa ~25.000 tokens pensando de una sola vez para descifrar el formato de vídeo de PS1. |
+| [Día 1](entradas/2026-12-06_dia-1.md) | 04/12 → 06/12/2026 | ~37 h | Extrae los discos, saca escenarios, vídeos y códec a Godot... y se pasa ~25.557 tokens pensando de una sola vez para descifrar el formato de vídeo de PS1. |
 
 <p align="center">
   <img src="capturas/dia-1/06_muelle-iluminacion.png" alt="Escenario del muelle con iluminación" width="240">
@@ -32,7 +34,7 @@ El humano escribe pocos prompts (11 en todo el Día 1) y el modelo hace el resto
   <img src="capturas/dia-1/wtf_03_bloque-rojo.png" alt="El protagonista convertido en un bloque rojo" width="240">
 </p>
 
-**Día 1 en números:** 4,59 M tokens generados (3,54 M de ellos razonando) · 3.630 llamadas a herramientas · 1.753 comandos de shell · Godot arrancado 279 veces · 36 encargos a subagentes · 45 compactaciones · 60 archivos creados y 44 editados. Y de regalo: cuellos rotos, una cabeza flotante y el protagonista convertido en un bloque rojo.
+**Día 1 en números:** 4,59 M tokens generados (3,54 M de ellos razonando) · 3.636 llamadas a herramientas · 1.756 comandos de shell · Godot arrancado 279 veces · 36 encargos a subagentes · 45 compactaciones · 60 archivos creados y 44 editados. Y de regalo: cuellos rotos, una cabeza flotante y el protagonista convertido en un bloque rojo.
 
 ## Cómo leer las entradas
 
