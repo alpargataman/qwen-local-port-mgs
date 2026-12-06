@@ -10,10 +10,11 @@
   "09_reproductor-video.png": {"es": "Reproductor vídeo", "en": "Video player"},
   "10_visor-codec.png": {"es": "Visor códec", "en": "Codec viewer"},
   "11_cinematica-subtitulos.png": {"es": "Cinemática subtítulos", "en": "Cutscene with subtitles"},
+  "12_debug-bloque-rojo.png": {"es": "Depuración: el personaje como bloque rojo", "en": "Debug: the character as a red block"},
+  "13_debug-silueta-roja.png": {"es": "Depuración: silueta roja", "en": "Debug: red silhouette"},
   "wtf_01_cuellos-rotos.png": {"es": "Cuellos rotos", "en": "Broken necks"},
-  "wtf_02_cabeza-flotante.png": {"es": "Cabeza flotante", "en": "Floating head"},
-  "wtf_03_bloque-rojo.png": {"es": "Bloque rojo", "en": "Red block"},
-  "wtf_04_camara-en-la-pared.png": {"es": "Cámara en la pared", "en": "Camera stuck in the wall"},
-  "wtf_05_prueba-deformacion.png": {"es": "Prueba deformación", "en": "Deformation test"},
-  "wtf_06_silueta-roja.png": {"es": "Silueta roja", "en": "Red silhouette"}
+  "wtf_02_cabeza-flotante-zancos.png": {"es": "La cabeza flota y las piernas son zancos", "en": "Floating head, stilt legs"},
+  "wtf_03_pierna-de-fideo.png": {"es": "Pierna de fideo", "en": "Noodle leg"},
+  "wtf_04_amasijo-de-piezas.png": {"es": "Un amasijo de piezas", "en": "A heap of body parts"},
+  "wtf_05_esqueleto-en-el-muelle.png": {"es": "Esqueleto en el muelle", "en": "Skeleton on the dock"}
 }
