@@ -1,0 +1,7 @@
+devlog.py
+plantilla.md
+.devlog_state.json
+gpu_log*.csv
+*.bak
+__pycache__/
+*.pyc
