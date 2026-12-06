@@ -57,7 +57,7 @@ The human writes very few prompts (11 in all of Day 1) and the model does the re
 
 | Day | Date | Model hours | Highlights |
 |---|---|---:|---|
-| [Day 1](entradas/2026-12-06_dia-1.en.md) | Dec 4 → Dec 6, 2026 | ~37 h | Rips the discs and gets stages, videos and the codec into Godot, leaves the protagonist's head floating 31 cm above his neck... and spends ~25,557 tokens thinking in a single go to crack the PS1 video format. |
+| [Day 1](entradas/2026-12-06_dia-1.en.md) | Dec 4 → Dec 6, 2026 | ~37 h | Researches and plans before touching anything, rips the discs, gets stages, videos and the codec into Godot, leaves the protagonist's head floating 31 cm above his neck... and spends ~25,557 tokens thinking in a single go to crack the PS1 video format. |
 
 <p align="center">
   <img src="capturas/dia-1/06_muelle-iluminacion.png" alt="Dock stage with lighting" width="240">
@@ -65,7 +65,7 @@ The human writes very few prompts (11 in all of Day 1) and the model does the re
   <img src="capturas/dia-1/wtf_05_esqueleto-en-el-muelle.png" alt="Skeleton on the dock" width="240">
 </p>
 
-**Day 1 by the numbers:** 4.59M tokens generated (3.54M of them reasoning) · 3,636 tool calls · 1,756 shell commands · Godot launched 279 times · 36 tasks handed to subagents · 45 compactions · 60 files created and 44 edited. And as a bonus: broken necks, a head floating 31 cm above its neck and a skeleton on the dock.
+**Day 1 by the numbers:** 47 min of research and planning before touching anything; 2 h 46 min to the first compile · 4.59M tokens generated (3.54M of them reasoning) · 3,636 tool calls · 1,756 shell commands · Godot launched 279 times · 36 tasks handed to subagents · 45 compactions · 60 files created and 44 edited. And as a bonus: broken necks, a head floating 31 cm above its neck and a skeleton on the dock.
 
 ## How to read the entries
 
