@@ -15,10 +15,41 @@ How far can a small language model get, quantized within an inch of its life and
 | | |
 |---|---|
 | **Model** | Qwen4-35B-A3B (MoE, ~3B active parameters) |
-| **Quantization** | IQ2 (yes, two-and-a-bit bits) |
-| **Hardware** | AMD GPU with 16 GB of VRAM |
+| **Quantization** | Strata's `qwen4-iq2s` pack, IQ2_S (yes, two-and-a-bit bits) |
+| **Inference engine** | [Strata](https://github.com/Niko1221/Strata) (open source, MIT), HIP backend (ROCm) |
+| **Vision** | The model can also see images through Strata's vision module (mmproj BF16). That's how it reviews its own screenshots: on Day 1 it read 141 PNG files. |
+| **Hardware** | AMD Radeon RX 9070 XT (16 GB of VRAM) |
 | **Agent** | [OpenCode](https://opencode.ai) |
 | **Engine** | Godot 4.7 |
+
+<details>
+<summary>Strata parameters</summary>
+
+```
+strata --pack packs/qwen4-iq2s \
+  --native qwen4-trunk40.gguf --native-dense-gguf qwen4-trunk40.gguf \
+  --ple-gguf qwen4-trunk40-dense.gguf \
+  --mmap-experts --expert-profile expert-profile-40x256.bin --expert-cache auto \
+  --prefill 512 --max-context 196608 --kv q4_0 \
+  --pool-workers 15 --spec 2 --adapt-every 0 --pcie-frac 0 --vram-reserve-mib 3072
+```
+
+Backend `hip`, architecture `qwen4exp`. Vision: `strata-vision` with `mmproj-BF16.gguf`, 8 threads and at most 300 tokens per image description.
+
+- `--pack packs/qwen4-iq2s`: the model's IQ2_S pack.
+- `--native`, `--native-dense-gguf`, `--ple-gguf`: the model files. The first two point to the trunk view (the 40 layers); the third points to the file holding the PLE table.
+- `--mmap-experts`: the MoE experts are memory-mapped straight from the model files instead of being copied into RAM a second time.
+- `--expert-profile` and `--expert-cache auto`: the VRAM holds a cache of experts. The profile ranks which ones get used most, and `auto` sizes the cache to whatever fits on the card.
+- `--prefill 512`: the prompt is processed in 512-token chunks.
+- `--max-context 196608`: a maximum context of 196,608 tokens.
+- `--kv q4_0`: the KV cache (the conversation's memory) quantized to 4 bits. It takes half the memory of the 8-bit one, at some cost in precision on long documents.
+- `--pool-workers 15`: 15 CPU threads computing the experts that aren't on the GPU.
+- `--spec 2`: speculative decoding with depth 2. Tokens are guessed ahead and the model checks every one of them.
+- `--adapt-every 0`: the VRAM expert cache doesn't change as the conversation goes on; it stays fixed.
+- `--pcie-frac 0`: experts missing from VRAM are computed by the CPU instead of being copied to the GPU over PCIe.
+- `--vram-reserve-mib 3072`: 3 GB of VRAM are kept free before the expert cache is sized.
+
+</details>
 
 The human writes very few prompts (11 in all of Day 1) and the model does the rest: it plans, hands out tasks to its own subagents, writes code, runs commands, launches Godot and reviews its own screenshots.
 

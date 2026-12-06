@@ -15,10 +15,41 @@
 | | |
 |---|---|
 | **Modelo** | Qwen4-35B-A3B (MoE, ~3B parámetros activos) |
-| **Cuantización** | IQ2 (sí, 2 bits y pico) |
-| **Hardware** | GPU AMD con 16 GB de VRAM |
+| **Cuantización** | Pack `qwen4-iq2s` de Strata, IQ2_S (sí, 2 bits y pico) |
+| **Motor de inferencia** | [Strata](https://github.com/Niko1221/Strata) (código abierto, MIT), backend HIP (ROCm) |
+| **Visión** | El modelo también ve imágenes gracias al módulo de visión de Strata (mmproj BF16). Así revisa sus propias capturas: en el Día 1 se leyó 141 PNG. |
+| **Hardware** | AMD Radeon RX 9070 XT (16 GB de VRAM) |
 | **Agente** | [OpenCode](https://opencode.ai) |
 | **Motor** | Godot 4.7 |
+
+<details>
+<summary>Parámetros de Strata</summary>
+
+```
+strata --pack packs/qwen4-iq2s \
+  --native qwen4-trunk40.gguf --native-dense-gguf qwen4-trunk40.gguf \
+  --ple-gguf qwen4-trunk40-dense.gguf \
+  --mmap-experts --expert-profile expert-profile-40x256.bin --expert-cache auto \
+  --prefill 512 --max-context 196608 --kv q4_0 \
+  --pool-workers 15 --spec 2 --adapt-every 0 --pcie-frac 0 --vram-reserve-mib 3072
+```
+
+Backend `hip`, arquitectura `qwen4exp`. Visión: `strata-vision` con `mmproj-BF16.gguf`, 8 hilos y un máximo de 300 tokens por descripción de imagen.
+
+- `--pack packs/qwen4-iq2s`: el pack del modelo en IQ2_S.
+- `--native`, `--native-dense-gguf`, `--ple-gguf`: los archivos del modelo. Los dos primeros apuntan a la vista del tronco (las 40 capas); el tercero, al archivo con la tabla PLE.
+- `--mmap-experts`: los expertos del MoE se leen mapeados en memoria desde los propios archivos, sin hacer una segunda copia en RAM.
+- `--expert-profile` y `--expert-cache auto`: la VRAM guarda una caché de expertos. El perfil ordena cuáles se usan más, y `auto` ajusta el tamaño de la caché a lo que cabe en la tarjeta.
+- `--prefill 512`: el prompt se procesa en trozos de 512 tokens.
+- `--max-context 196608`: contexto máximo de 196.608 tokens.
+- `--kv q4_0`: la caché KV (la memoria de la conversación) cuantizada a 4 bits. Ocupa la mitad que la de 8 bits, a cambio de algo de precisión en documentos largos.
+- `--pool-workers 15`: 15 hilos de CPU calculando los expertos que no están en la GPU.
+- `--spec 2`: decodificación especulativa con profundidad 2. Se proponen tokens por adelantado y el modelo los verifica todos.
+- `--adapt-every 0`: la caché de expertos en VRAM no va cambiando con la conversación; se queda fija.
+- `--pcie-frac 0`: los expertos que faltan en VRAM los calcula la CPU, en vez de copiarlos a la GPU por PCIe.
+- `--vram-reserve-mib 3072`: se dejan 3 GB de VRAM libres antes de dimensionar la caché de expertos.
+
+</details>
 
 El humano escribe pocos prompts (11 en todo el Día 1) y el modelo hace el resto: planifica, reparte encargos entre sus propios subagentes, escribe código, ejecuta comandos, arranca Godot y revisa sus propias capturas.
 
