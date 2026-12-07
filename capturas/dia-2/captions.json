@@ -1,0 +1,12 @@
+{
+  "01_pantalla-titulo.png": {"es": "Pantalla de título", "en": "Title screen"},
+  "02_seleccion-dificultad.png": {"es": "Selección de dificultad (lo primero que salió con Radiance)", "en": "Difficulty select (the first thing done on Radiance)"},
+  "03_logo-fundido.png": {"es": "Logo en pleno fundido", "en": "Logo mid-fade"},
+  "04_codec-llamada.png": {"es": "Códec en plena llamada", "en": "Codec mid-call"},
+  "05_codec-reposo.png": {"es": "Códec en reposo, con el 88.88 fantasma", "en": "Idle codec, with the ghost 88.88"},
+  "06_soldados-regenerados.png": {"es": "Soldados regenerados, con el cuello en su sitio", "en": "Regenerated soldiers, necks where they belong"},
+  "07_opening-regenerado.png": {"es": "Opening regenerado", "en": "Regenerated opening"},
+  "08_helicoptero.png": {"es": "Helicóptero", "en": "Helicopter"},
+  "wtf_01_rectangulo-blanco.png": {"es": "Un rectángulo blanco donde iba el retrato", "en": "A white rectangle where the portrait should be"},
+  "wtf_02_glifos-japoneses.png": {"es": "Kanji en un disco español", "en": "Kanji on a Spanish disc"}
+}

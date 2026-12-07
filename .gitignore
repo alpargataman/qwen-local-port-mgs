@@ -5,3 +5,4 @@ gpu_log*.csv
 *.bak
 __pycache__/
 *.pyc
+.candidatas/

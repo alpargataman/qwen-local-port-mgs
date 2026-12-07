@@ -8,9 +8,13 @@
   <em>Día 1. Los modelos 3D ya se cargan. Los cuellos, de aquella manera.</em>
 </p>
 
-¿Hasta dónde llega un modelo de lenguaje pequeño, cuantizado a lo bestia y corriendo en un PC normal, si le pides que porte **Metal Gear Solid** (PlayStation, 1998) a Godot? Este repo es el diario de ese experimento. Un agente local investiga los formatos originales a partir de una copia propia del juego, escribe herramientas para extraerlos, monta visores en Godot, lanza pruebas y saca capturas para ver qué ha roto. Casi todo lo hace él solo; el humano da indicaciones de alto nivel y mira. Sin nube, sin APIs de pago, sin ánimo de lucro: solo para ver qué pasa y contarlo.
+¿Hasta dónde llega un modelo de lenguaje pequeño, cuantizado sin contemplaciones y corriendo en un PC normal, si le pides que porte **Metal Gear Solid** (PlayStation, 1998) a Godot? El Día 1 lo intentó a unos 2 bits por peso (sí, dos); desde el Día 2 corre a unos 4 bits y en un motor de inferencia más rápido. Mismo modelo, misma GPU. Este repo es el diario de ese experimento. Un agente local investiga los formatos originales a partir de una copia propia del juego, escribe herramientas para extraerlos, monta visores en Godot, lanza pruebas y saca capturas para ver qué ha roto. Casi todo lo hace él solo; el humano da indicaciones de alto nivel y mira. Sin nube, sin APIs de pago, sin ánimo de lucro: solo para ver qué pasa y contarlo.
 
 ## El montaje
+
+El montaje ha tenido dos etapas: el Día 1 corrió en Strata y, desde el Día 2, en Radiance. El modelo, la GPU, el agente y Godot son los mismos; cambian el motor de inferencia y la cuantización.
+
+### Día 1 · Strata
 
 | | |
 |---|---|
@@ -18,6 +22,7 @@
 | **Cuantización** | Pack `qwen4-iq2s` de Strata, IQ2_S (sí, 2 bits y pico) |
 | **Motor de inferencia** | [Strata](https://github.com/Niko1221/Strata) (código abierto, MIT), backend HIP (ROCm) |
 | **Visión** | El modelo también ve imágenes gracias al módulo de visión de Strata (mmproj BF16). Así revisa sus propias capturas: en el Día 1 se leyó 141 PNG. |
+| **Velocidad** | ~46,6 tok/s por petición (media del Día 1) |
 | **Hardware** | AMD Radeon RX 9070 XT (16 GB de VRAM) |
 | **Agente** | [OpenCode](https://opencode.ai) |
 | **Motor** | Godot 4.7 |
@@ -51,6 +56,73 @@ Backend `hip`, arquitectura `qwen4exp`. Visión: `strata-vision` con `mmproj-BF1
 
 </details>
 
+### Desde el Día 2 · Radiance
+
+| | |
+|---|---|
+| **Modelo** | El mismo Qwen4-35B-A3B (MoE, ~3B parámetros activos) |
+| **Cuantización** | IQ4R-V4, ~4 bits, con el modelo borrador DFlash2 incluido. El doble de bits que el Día 1. |
+| **Decodificación especulativa** | Modelo borrador **DFlash2** incluido en el mismo archivo, que propone 3 tokens por paso |
+| **Motor de inferencia** | [Radiance](https://codeberg.org/StillDeadcode/radiance), servidor de inferencia para GPU de AMD escrito en C++20 y HIP |
+| **Visión** | Sigue viendo imágenes; la torre de visión se carga en RAM |
+| **Velocidad** | 129,4 tok/s medidos (primeros 27 min; picos de ~150) |
+| **Hardware** | AMD Radeon RX 9070 XT (16 GB de VRAM) |
+| **Agente** | [OpenCode](https://opencode.ai) |
+| **Motor** | Godot 4.7 |
+
+<details>
+<summary>Parámetros de Radiance</summary>
+
+```yaml
+models:
+  qwen4-radiance:
+    model: qwen4-35b-a3b-iq4r-v4-df2.rad
+    tp: 1
+    placement: expert_tiered
+    max-model-len: 262144
+    max-num-seqs: 1
+    kv-cache-dtype: i8
+    state-cache-dtype: f32
+    checkpoint-dtype: f32
+    max-num-batched-tokens: 4096
+    reasoning-effort: high
+    num-speculative-tokens: 3
+    draft-window: fixed
+    embedding-placement: ram
+    ngram-placement: disk
+    host-pool-mib: 16000
+    prefix-cache-mib: 8192
+    checkpoint-slots: 32
+    temp: 1.0
+    top-p: 0.95
+    top-k: 20
+    min-p: 0.0
+    vision-tower-placement: ram
+memory:
+  gpu-headroom-mib: 768
+scheduler:
+  max-in-flight: 1
+```
+
+- `max-model-len: 262144`: contexto máximo de 262.144 tokens.
+- `kv-cache-dtype: i8`: la caché KV (la memoria de la conversación) en enteros de 8 bits. Ocupa la mitad que en bf16, el formato por defecto, con una pérdida de calidad mínima.
+- `placement: expert_tiered` y `host-pool-mib: 16000`: los expertos del MoE se reparten por niveles entre VRAM y RAM. Los que más se usan suben a la GPU sobre la marcha; el resto espera en una reserva de ~16 GB de RAM.
+- `num-speculative-tokens: 3` y `draft-window: fixed`: el borrador DFlash2 propone siempre 3 tokens por paso y el modelo los verifica. Solo se aceptan los que coinciden con lo que el modelo habría generado por su cuenta.
+- `embedding-placement: ram` y `ngram-placement: disk`: la tabla de embeddings vive en RAM, y la tabla de n-gramas (la PLE) se lee directamente del archivo del modelo en disco. Ninguna de las dos ocupa VRAM.
+- `vision-tower-placement: ram`: la torre de visión también va a la RAM, para dejar más VRAM a la caché KV.
+- `prefix-cache-mib: 8192`: hasta 8 GB de RAM para guardar el principio de conversaciones ya procesadas y no tener que leerlo otra vez desde cero.
+- `max-num-seqs: 1` y `max-in-flight: 1`: una sola petición a la vez.
+- `temp`, `top-p`, `top-k`, `min-p`: muestreo con temperatura 1.0, top-p 0.95, top-k 20 y min-p 0.
+
+</details>
+
+### Strata vs Radiance
+
+| Motor | Cuantización | Bits | Especulación | Contexto | KV | tok/s |
+|---|---|---:|---|---:|---|---:|
+| Strata | IQ2_S | ~2 | Borrador por búsqueda (lookup), 2 tokens | 196.608 | q4_0 | ~46,6 (Día 1, medido) |
+| Radiance | IQ4R-V4 | ~4 | DFlash2, 3 tokens | 262.144 | int8 | 129,4 medidos (primeros 27 min; picos de ~150) |
+
 El humano escribe pocos prompts (11 en todo el Día 1) y el modelo hace el resto: planifica, reparte encargos entre sus propios subagentes, escribe código, ejecuta comandos, arranca Godot y revisa sus propias capturas.
 
 ## Diario
@@ -58,6 +130,7 @@ El humano escribe pocos prompts (11 en todo el Día 1) y el modelo hace el resto
 | Día | Fecha | Horas de modelo | Lo más destacado |
 |---|---|---:|---|
 | [Día 1](entradas/2026-12-06_dia-1.md) | 04/12 → 06/12/2026 | ~37 h | Investiga y planifica antes de tocar nada, extrae los discos, saca escenarios, vídeos y códec a Godot, deja la cabeza del protagonista flotando 31 cm por encima del cuello... y se pasa ~25.557 tokens pensando de una sola vez para descifrar el formato de vídeo de PS1. |
+| [Día 2](entradas/2026-12-07_dia-2.md) | 06/12 → 07/12/2026 | ~24 h | Pantalla de título, dificultad y códec funcionando; kanji en un disco español; y el cambio a Radiance: ×3 de velocidad. |
 
 <p align="center">
   <img src="capturas/dia-1/06_muelle-iluminacion.png" alt="Escenario del muelle con iluminación" width="240">
@@ -75,7 +148,7 @@ Cada entrada sale de los registros de sesión del agente con un script (privado)
 - **Compactaciones:** cuando se llena la ventana de contexto, el agente resume la conversación y sigue. Cada una es un pequeño "¿dónde estaba yo?".
 - **Herramientas:** leer, editar o escribir archivos, lanzar comandos, buscar en la web, delegar en subagentes...
 - **Fallidas:** errores de herramienta (por ejemplo, una edición que no encuentra el texto a cambiar) más comandos de shell que acaban con código de salida distinto de 0.
-- **tok/s:** velocidad media *por petición*. Sale más baja de lo que da la GPU con una sola petición porque los subagentes trabajan en paralelo y se reparten la máquina.
+- **tok/s:** velocidad media *por petición*. Con Strata (Días 1 y 2), los subagentes trabajaban en paralelo y se repartían la GPU, así que cada petición iba más lenta. Con Radiance, las peticiones se atienden de una en una y los subagentes hacen cola.
 - **Horas de modelo:** tiempo real con el modelo ocupado, no horas de reloj.
 
 ## Qué NO hay aquí
