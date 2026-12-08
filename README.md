@@ -65,7 +65,7 @@ Backend `hip`, arquitectura `qwen4exp`. Visión: `strata-vision` con `mmproj-BF1
 | **Decodificación especulativa** | Modelo borrador **DFlash2** incluido en el mismo archivo, que propone 3 tokens por paso |
 | **Motor de inferencia** | [Radiance](https://codeberg.org/StillDeadcode/radiance), servidor de inferencia para GPU de AMD escrito en C++20 y HIP |
 | **Visión** | Sigue viendo imágenes; la torre de visión se carga en RAM |
-| **Velocidad** | 129,4 tok/s medidos (primeros 27 min; picos de ~150) |
+| **Velocidad** | 86,0 tok/s de media en un día completo (129,4 en los primeros 27 min; picos de ~150). Si no hay nada en cola, el primer token llega en ~1 s. |
 | **Hardware** | AMD Radeon RX 9070 XT (16 GB de VRAM) |
 | **Agente** | [OpenCode](https://opencode.ai) |
 | **Motor** | Godot 4.7 |
@@ -121,7 +121,7 @@ scheduler:
 | Motor | Cuantización | Bits | Especulación | Contexto | KV | tok/s |
 |---|---|---:|---|---:|---|---:|
 | Strata | IQ2_S | ~2 | Borrador por búsqueda (lookup), 2 tokens | 196.608 | q4_0 | ~46,6 (Día 1, medido) |
-| Radiance | IQ4R-V4 | ~4 | DFlash2, 3 tokens | 262.144 | int8 | 129,4 medidos (primeros 27 min; picos de ~150) |
+| Radiance | IQ4R-V4 | ~4 | DFlash2, 3 tokens | 262.144 | int8 | 86,0 de media en un día completo (129,4 en los primeros 27 min; picos de ~150) |
 
 El humano escribe pocos prompts (11 en todo el Día 1) y el modelo hace el resto: planifica, reparte encargos entre sus propios subagentes, escribe código, ejecuta comandos, arranca Godot y revisa sus propias capturas.
 
@@ -131,6 +131,7 @@ El humano escribe pocos prompts (11 en todo el Día 1) y el modelo hace el resto
 |---|---|---:|---|
 | [Día 1](entradas/2026-12-06_dia-1.md) | 04/12 → 06/12/2026 | ~37 h | Investiga y planifica antes de tocar nada, extrae los discos, saca escenarios, vídeos y códec a Godot, deja la cabeza del protagonista flotando 31 cm por encima del cuello... y se pasa ~25.557 tokens pensando de una sola vez para descifrar el formato de vídeo de PS1. |
 | [Día 2](entradas/2026-12-07_dia-2.md) | 06/12 → 07/12/2026 | ~24 h | Pantalla de título, dificultad y códec funcionando; kanji en un disco español; y el cambio a Radiance: ×3 de velocidad. |
+| [Día 3](entradas/2026-12-08_dia-3.md) | 07/12 → 08/12/2026 | ~24 h (23 h 32 min ocupado) | Cinemáticas con efectos y la caza del audio de ardilla con eco; primer día completo con Radiance: el doble de rápido. |
 
 <p align="center">
   <img src="capturas/dia-1/06_muelle-iluminacion.png" alt="Escenario del muelle con iluminación" width="240">

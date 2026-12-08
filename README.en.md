@@ -65,7 +65,7 @@ Backend `hip`, architecture `qwen4exp`. Vision: `strata-vision` with `mmproj-BF1
 | **Speculative decoding** | A **DFlash2** draft model bundled in the same file, proposing 3 tokens per step |
 | **Inference engine** | [Radiance](https://codeberg.org/StillDeadcode/radiance), an inference server for AMD GPUs written in C++20 and HIP |
 | **Vision** | It still sees images; the vision tower is loaded into RAM |
-| **Speed** | 129.4 tok/s measured (first 27 min; peaks around 150) |
+| **Speed** | 86.0 tok/s average over a full day (129.4 in the first 27 min; peaks around 150). With nothing queued, the first token arrives in ~1 s. |
 | **Hardware** | AMD Radeon RX 9070 XT (16 GB of VRAM) |
 | **Agent** | [OpenCode](https://opencode.ai) |
 | **Engine** | Godot 4.7 |
@@ -121,7 +121,7 @@ scheduler:
 | Engine | Quantization | Bits | Speculation | Context | KV | tok/s |
 |---|---|---:|---|---:|---|---:|
 | Strata | IQ2_S | ~2 | Lookup drafter, 2 tokens | 196,608 | q4_0 | ~46.6 (Day 1, measured) |
-| Radiance | IQ4R-V4 | ~4 | DFlash2, 3 tokens | 262,144 | int8 | 129.4 measured (first 27 min; peaks around 150) |
+| Radiance | IQ4R-V4 | ~4 | DFlash2, 3 tokens | 262,144 | int8 | 86.0 average over a full day (129.4 in the first 27 min; peaks around 150) |
 
 The human writes very few prompts (11 in all of Day 1) and the model does the rest: it plans, hands out tasks to its own subagents, writes code, runs commands, launches Godot and reviews its own screenshots.
 
@@ -131,6 +131,7 @@ The human writes very few prompts (11 in all of Day 1) and the model does the re
 |---|---|---:|---|
 | [Day 1](entradas/2026-12-06_dia-1.en.md) | Dec 4 → Dec 6, 2026 | ~37 h | Researches and plans before touching anything, rips the discs, gets stages, videos and the codec into Godot, leaves the protagonist's head floating 31 cm above his neck... and spends ~25,557 tokens thinking in a single go to crack the PS1 video format. |
 | [Day 2](entradas/2026-12-07_dia-2.en.md) | Dec 6 → Dec 7, 2026 | ~24 h | Title screen, difficulty select and codec up and running; kanji on a Spanish disc; and the switch to Radiance: ×3 the speed. |
+| [Day 3](entradas/2026-12-08_dia-3.en.md) | Dec 7 → Dec 8, 2026 | ~24 h (23 h 32 min busy) | Cutscenes with effects and the hunt for the echoing chipmunk audio; the first full day on Radiance: twice as fast. |
 
 <p align="center">
   <img src="capturas/dia-1/06_muelle-iluminacion.png" alt="Dock stage with lighting" width="240">
