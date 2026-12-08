@@ -10,6 +10,28 @@
 
 How far can a small language model get, heavily quantized and running on an ordinary PC, if you ask it to port **Metal Gear Solid** (PlayStation, 1998) to Godot? On Day 1 it gave it a go at about 2 bits per weight (yes, two); from Day 2 on it runs at about 4 bits on a faster inference engine. Same model, same GPU. This repo is the diary of that experiment. A local agent reverse-engineers the original formats from my own copy of the game, writes tools to extract them, builds viewers in Godot, runs tests and takes screenshots to see what it broke. It does nearly all of it on its own; the human gives high-level directions and watches. No cloud, no paid APIs, no profit motive: just to see what happens and write it up.
 
+## Current status · Day 3 (Dec 8, 2026)
+
+**Working:**
+
+- Disc extraction and asset conversion: models, textures, audio and video (all local, nothing gets published).
+- Debug viewers: stages, the opening in 3D, a model gallery.
+- Animated models without deformations (goodbye broken necks and floating head).
+- Title screen, difficulty select and codec with calls.
+- Video player and cutscenes with their audio and effects (night vision, infrared, bubbles, breath vapor).
+- Playable views with HUD: walking, crawling and squeezing into ducts.
+- The dock, with lighting.
+
+**In progress:**
+
+- Texture lighting and transparency. The model doesn't notice on its own that they're wrong: someone has to point it out.
+- Some audio outside the cutscenes that still doesn't sound right.
+- Next up: carry on with the dock.
+
+**Running totals after 3 days:** ~84.5 h of model work (37.0 + 24.0 + 23.5) · ~15.5M tokens generated (4.59 + 2.79 + 8.09) · 13,551 tool calls · Godot launched 1,134 times.
+
+More in [Day 3](entradas/2026-12-08_dia-3.en.md).
+
 ## The setup
 
 The setup has gone through two stages: Day 1 ran on Strata and, from Day 2 on, it runs on Radiance. The model, the GPU, the agent and Godot stay the same; the inference engine and the quantization change.

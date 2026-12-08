@@ -10,6 +10,28 @@
 
 ¿Hasta dónde llega un modelo de lenguaje pequeño, cuantizado sin contemplaciones y corriendo en un PC normal, si le pides que porte **Metal Gear Solid** (PlayStation, 1998) a Godot? El Día 1 lo intentó a unos 2 bits por peso (sí, dos); desde el Día 2 corre a unos 4 bits y en un motor de inferencia más rápido. Mismo modelo, misma GPU. Este repo es el diario de ese experimento. Un agente local investiga los formatos originales a partir de una copia propia del juego, escribe herramientas para extraerlos, monta visores en Godot, lanza pruebas y saca capturas para ver qué ha roto. Casi todo lo hace él solo; el humano da indicaciones de alto nivel y mira. Sin nube, sin APIs de pago, sin ánimo de lucro: solo para ver qué pasa y contarlo.
 
+## Estado actual · Día 3 (08/12/2026)
+
+**Ya funciona:**
+
+- Extracción de los discos y conversión de assets: modelos, texturas, audio y vídeo (en local, nada se publica).
+- Visores de depuración: escenarios, opening en 3D, galería de modelos.
+- Modelos animados sin deformaciones (adiós a los cuellos rotos y la cabeza flotante).
+- Pantalla de título, selección de dificultad y códec con llamadas.
+- Reproductor de vídeo y cinemáticas con su audio y efectos (visión nocturna, infrarrojos, burbujas, vaho).
+- Vistas jugables con HUD: caminar, reptar y meterse en conductos.
+- El muelle, con iluminación.
+
+**En curso:**
+
+- Iluminación y transparencias de las texturas. El modelo no detecta por sí solo que están mal: hay que señalárselo.
+- Algunos audios fuera de las cinemáticas que todavía no suenan bien.
+- Después: seguir con el muelle.
+
+**Acumulado tras 3 días:** ~84,5 h de trabajo del modelo (37,0 + 24,0 + 23,5) · ~15,5 M tokens generados (4,59 + 2,79 + 8,09) · 13.551 llamadas a herramientas · Godot arrancado 1.134 veces.
+
+Detalle en el [Día 3](entradas/2026-12-08_dia-3.md).
+
 ## El montaje
 
 El montaje ha tenido dos etapas: el Día 1 corrió en Strata y, desde el Día 2, en Radiance. El modelo, la GPU, el agente y Godot son los mismos; cambian el motor de inferencia y la cuantización.
