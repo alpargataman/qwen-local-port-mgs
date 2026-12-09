@@ -1,5 +1,7 @@
 **Español** · [English](README.en.md)
 
+> **Experimento terminado** (09/12/2026). Tras ~100 h de modelo, lo dejo aquí: lee las [conclusiones](entradas/conclusiones.md).
+
 # Una IA local intentando portar un clásico de PS1 a Godot
 
 <p align="center">
@@ -10,27 +12,28 @@
 
 ¿Hasta dónde llega un modelo de lenguaje pequeño, cuantizado sin contemplaciones y corriendo en un PC normal, si le pides que porte **Metal Gear Solid** (PlayStation, 1998) a Godot? El Día 1 lo intentó a unos 2 bits por peso (sí, dos); desde el Día 2 corre a unos 4 bits y en un motor de inferencia más rápido. Mismo modelo, misma GPU. Este repo es el diario de ese experimento. Un agente local investiga los formatos originales a partir de una copia propia del juego, escribe herramientas para extraerlos, monta visores en Godot, lanza pruebas y saca capturas para ver qué ha roto. Casi todo lo hace él solo; el humano da indicaciones de alto nivel y mira. Sin nube, sin APIs de pago, sin ánimo de lucro: solo para ver qué pasa y contarlo.
 
-## Estado actual · Día 3 (08/12/2026)
+## Estado final · Día 4 (09/12/2026)
 
 **Ya funciona:**
 
 - Extracción de los discos y conversión de assets: modelos, texturas, audio y vídeo (en local, nada se publica).
 - Visores de depuración: escenarios, opening en 3D, galería de modelos.
 - Modelos animados sin deformaciones (adiós a los cuellos rotos y la cabeza flotante).
-- Pantalla de título, selección de dificultad y códec con llamadas.
+- Pantalla de título, selección de dificultad y menú principal completo (opciones, briefing, cargar partida, configuración de controles).
+- Códec con llamadas.
 - Reproductor de vídeo y cinemáticas con su audio y efectos (visión nocturna, infrarrojos, burbujas, vaho).
-- Vistas jugables con HUD: caminar, reptar y meterse en conductos.
-- El muelle, con iluminación.
+- Texturas con transparencia.
+- El muelle, que se puede recorrer andando, agachado y reptando, con HUD y conductos.
 
-**En curso:**
+**Lo que quedó pendiente:**
 
-- Iluminación y transparencias de las texturas. El modelo no detecta por sí solo que están mal: hay que señalárselo.
-- Algunos audios fuera de las cinemáticas que todavía no suenan bien.
-- Después: seguir con el muelle.
+- La iluminación, que sigue lejos del original.
+- Algunos audios que todavía no suenan bien.
+- Todo lo que lo convierte en un juego: guardias, IA, armas, radar y cambios de escenario.
 
-**Acumulado tras 3 días:** ~84,5 h de trabajo del modelo (37,0 + 24,0 + 23,5) · ~15,5 M tokens generados (4,59 + 2,79 + 8,09) · 13.551 llamadas a herramientas · Godot arrancado 1.134 veces.
+**Acumulado tras 4 días:** ~100 h de trabajo del modelo · 18,5 M tokens generados · 17.639 llamadas a herramientas · Godot arrancado 1.373 veces · ~41.000 líneas de código · prueba de humo: 149 bien, 0 fallos.
 
-Detalle en el [Día 3](entradas/2026-12-08_dia-3.md).
+Detalle en el [Día 4](entradas/2026-12-09_dia-4.md) y balance completo en las [conclusiones](entradas/conclusiones.md).
 
 ## El montaje
 
@@ -87,7 +90,7 @@ Backend `hip`, arquitectura `qwen4exp`. Visión: `strata-vision` con `mmproj-BF1
 | **Decodificación especulativa** | Modelo borrador **DFlash2** incluido en el mismo archivo, que propone 3 tokens por paso |
 | **Motor de inferencia** | [Radiance](https://codeberg.org/StillDeadcode/radiance), servidor de inferencia para GPU de AMD escrito en C++20 y HIP |
 | **Visión** | Sigue viendo imágenes; la torre de visión se carga en RAM |
-| **Velocidad** | 86,0 tok/s de media en un día completo (129,4 en los primeros 27 min; picos de ~150). Si no hay nada en cola, el primer token llega en ~1 s. |
+| **Velocidad** | 71,0 tok/s de media en 39,6 h (85,8 en su mejor día; picos de ~150). Si no hay nada en cola, el primer token llega en ~1 s. |
 | **Hardware** | AMD Radeon RX 9070 XT (16 GB de VRAM) |
 | **Agente** | [OpenCode](https://opencode.ai) |
 | **Motor** | Godot 4.7 |
@@ -143,7 +146,7 @@ scheduler:
 | Motor | Cuantización | Bits | Especulación | Contexto | KV | tok/s |
 |---|---|---:|---|---:|---|---:|
 | Strata | IQ2_S | ~2 | Borrador por búsqueda (lookup), 2 tokens | 196.608 | q4_0 | ~46,6 (Día 1, medido) |
-| Radiance | IQ4R-V4 | ~4 | DFlash2, 3 tokens | 262.144 | int8 | 86,0 de media en un día completo (129,4 en los primeros 27 min; picos de ~150) |
+| Radiance | IQ4R-V4 | ~4 | DFlash2, 3 tokens | 262.144 | int8 | 71,0 de media en 39,6 h (85,8 en su mejor día; picos de ~150) |
 
 El humano escribe pocos prompts (11 en todo el Día 1) y el modelo hace el resto: planifica, reparte encargos entre sus propios subagentes, escribe código, ejecuta comandos, arranca Godot y revisa sus propias capturas.
 
@@ -154,6 +157,8 @@ El humano escribe pocos prompts (11 en todo el Día 1) y el modelo hace el resto
 | [Día 1](entradas/2026-12-06_dia-1.md) | 04/12 → 06/12/2026 | ~37 h | Investiga y planifica antes de tocar nada, extrae los discos, saca escenarios, vídeos y códec a Godot, deja la cabeza del protagonista flotando 31 cm por encima del cuello... y se pasa ~25.557 tokens pensando de una sola vez para descifrar el formato de vídeo de PS1. |
 | [Día 2](entradas/2026-12-07_dia-2.md) | 06/12 → 07/12/2026 | ~24 h | Pantalla de título, dificultad y códec funcionando; kanji en un disco español; y el cambio a Radiance: ×3 de velocidad. |
 | [Día 3](entradas/2026-12-08_dia-3.md) | 07/12 → 08/12/2026 | ~24 h (23 h 32 min ocupado) | Cinemáticas con efectos y la caza del audio de ardilla con eco; primer día completo con Radiance: el doble de rápido. |
+| [Día 4](entradas/2026-12-09_dia-4.md) | 08/12 → 09/12/2026 | ~15,6 h | Menú completo y transparencias… y 10 h atrapado esperando a sus subagentes. |
+| [Conclusiones](entradas/conclusiones.md) | 09/12/2026 | ~100 h en total | Por qué lo dejo, el experimento en cifras, lo que hizo bien y mal, y consejos para quien quiera intentarlo. |
 
 <p align="center">
   <img src="capturas/dia-1/06_muelle-iluminacion.png" alt="Escenario del muelle con iluminación" width="240">

@@ -1,5 +1,7 @@
 [Español](README.md) · **English**
 
+> **Experiment over** (Dec 9, 2026). After ~100 h of model time, I'm calling it here: read the [conclusions](entradas/conclusiones.en.md).
+
 # A local AI trying to port a PS1 classic to Godot
 
 <p align="center">
@@ -10,27 +12,28 @@
 
 How far can a small language model get, heavily quantized and running on an ordinary PC, if you ask it to port **Metal Gear Solid** (PlayStation, 1998) to Godot? On Day 1 it gave it a go at about 2 bits per weight (yes, two); from Day 2 on it runs at about 4 bits on a faster inference engine. Same model, same GPU. This repo is the diary of that experiment. A local agent reverse-engineers the original formats from my own copy of the game, writes tools to extract them, builds viewers in Godot, runs tests and takes screenshots to see what it broke. It does nearly all of it on its own; the human gives high-level directions and watches. No cloud, no paid APIs, no profit motive: just to see what happens and write it up.
 
-## Current status · Day 3 (Dec 8, 2026)
+## Final status · Day 4 (Dec 9, 2026)
 
 **Working:**
 
 - Disc extraction and asset conversion: models, textures, audio and video (all local, nothing gets published).
 - Debug viewers: stages, the opening in 3D, a model gallery.
 - Animated models without deformations (goodbye broken necks and floating head).
-- Title screen, difficulty select and codec with calls.
+- Title screen, difficulty select and a complete main menu (options, briefing, load game, button config).
+- Codec with calls.
 - Video player and cutscenes with their audio and effects (night vision, infrared, bubbles, breath vapor).
-- Playable views with HUD: walking, crawling and squeezing into ducts.
-- The dock, with lighting.
+- Textures with transparency.
+- The dock, which you can walk, crouch and crawl through, with HUD and ducts.
 
-**In progress:**
+**Left undone:**
 
-- Texture lighting and transparency. The model doesn't notice on its own that they're wrong: someone has to point it out.
-- Some audio outside the cutscenes that still doesn't sound right.
-- Next up: carry on with the dock.
+- Lighting, which is still a long way from the original.
+- Some audio that still doesn't sound right.
+- Everything that would make it a game: guards, AI, weapons, radar and stage transitions.
 
-**Running totals after 3 days:** ~84.5 h of model work (37.0 + 24.0 + 23.5) · ~15.5M tokens generated (4.59 + 2.79 + 8.09) · 13,551 tool calls · Godot launched 1,134 times.
+**Totals after 4 days:** ~100 h of model work · 18.5M tokens generated · 17,639 tool calls · Godot launched 1,373 times · ~41,000 lines of code · smoke test: 149 pass, 0 fail.
 
-More in [Day 3](entradas/2026-12-08_dia-3.en.md).
+More in [Day 4](entradas/2026-12-09_dia-4.en.md), and the full wrap-up in the [conclusions](entradas/conclusiones.en.md).
 
 ## The setup
 
@@ -87,7 +90,7 @@ Backend `hip`, architecture `qwen4exp`. Vision: `strata-vision` with `mmproj-BF1
 | **Speculative decoding** | A **DFlash2** draft model bundled in the same file, proposing 3 tokens per step |
 | **Inference engine** | [Radiance](https://codeberg.org/StillDeadcode/radiance), an inference server for AMD GPUs written in C++20 and HIP |
 | **Vision** | It still sees images; the vision tower is loaded into RAM |
-| **Speed** | 86.0 tok/s average over a full day (129.4 in the first 27 min; peaks around 150). With nothing queued, the first token arrives in ~1 s. |
+| **Speed** | 71.0 tok/s average over 39.6 h (85.8 on its best day; peaks around 150). With nothing queued, the first token arrives in ~1 s. |
 | **Hardware** | AMD Radeon RX 9070 XT (16 GB of VRAM) |
 | **Agent** | [OpenCode](https://opencode.ai) |
 | **Engine** | Godot 4.7 |
@@ -143,7 +146,7 @@ scheduler:
 | Engine | Quantization | Bits | Speculation | Context | KV | tok/s |
 |---|---|---:|---|---:|---|---:|
 | Strata | IQ2_S | ~2 | Lookup drafter, 2 tokens | 196,608 | q4_0 | ~46.6 (Day 1, measured) |
-| Radiance | IQ4R-V4 | ~4 | DFlash2, 3 tokens | 262,144 | int8 | 86.0 average over a full day (129.4 in the first 27 min; peaks around 150) |
+| Radiance | IQ4R-V4 | ~4 | DFlash2, 3 tokens | 262,144 | int8 | 71.0 average over 39.6 h (85.8 on its best day; peaks around 150) |
 
 The human writes very few prompts (11 in all of Day 1) and the model does the rest: it plans, hands out tasks to its own subagents, writes code, runs commands, launches Godot and reviews its own screenshots.
 
@@ -154,6 +157,8 @@ The human writes very few prompts (11 in all of Day 1) and the model does the re
 | [Day 1](entradas/2026-12-06_dia-1.en.md) | Dec 4 → Dec 6, 2026 | ~37 h | Researches and plans before touching anything, rips the discs, gets stages, videos and the codec into Godot, leaves the protagonist's head floating 31 cm above his neck... and spends ~25,557 tokens thinking in a single go to crack the PS1 video format. |
 | [Day 2](entradas/2026-12-07_dia-2.en.md) | Dec 6 → Dec 7, 2026 | ~24 h | Title screen, difficulty select and codec up and running; kanji on a Spanish disc; and the switch to Radiance: ×3 the speed. |
 | [Day 3](entradas/2026-12-08_dia-3.en.md) | Dec 7 → Dec 8, 2026 | ~24 h (23 h 32 min busy) | Cutscenes with effects and the hunt for the echoing chipmunk audio; the first full day on Radiance: twice as fast. |
+| [Day 4](entradas/2026-12-09_dia-4.en.md) | Dec 8 → Dec 9, 2026 | ~15.6 h | A complete menu and transparency… and 10 h stuck waiting for its subagents. |
+| [Conclusions](entradas/conclusiones.en.md) | Dec 9, 2026 | ~100 h in total | Why I'm stopping, the experiment by the numbers, what it did well and badly, and tips if you want to try this yourself. |
 
 <p align="center">
   <img src="capturas/dia-1/06_muelle-iluminacion.png" alt="Dock stage with lighting" width="240">

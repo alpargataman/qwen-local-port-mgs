@@ -1,0 +1,18 @@
+{
+  "01_menu-opciones.png": {"es": "Menú de opciones reconstruido", "en": "Rebuilt options menu"},
+  "02_menu-briefing.png": {"es": "Briefing", "en": "Briefing"},
+  "03_menu-cargar.png": {"es": "Cargar partida", "en": "Load game"},
+  "04_menu-controles.png": {"es": "Configuración de controles", "en": "Button config"},
+  "05_codec-memoria.png": {"es": "Memoria del códec", "en": "Codec memory"},
+  "06_codec-sin-respuesta.png": {"es": "Códec: sin respuesta", "en": "Codec: no response"},
+  "07_luz-muelle-antes.png": {"es": "Luz del muelle, antes", "en": "Dock lighting, before"},
+  "08_luz-muelle-despues.png": {"es": "Luz del muelle, después del horneado", "en": "Dock lighting, after baking"},
+  "09_luz-jugando.png": {"es": "Jugando con la luz nueva", "en": "Playing with the new lighting"},
+  "10_jugabilidad-reptando.png": {"es": "Reptando por el muelle", "en": "Crawling on the dock"},
+  "11_transparencia-cadenas.png": {"es": "Cadenas con transparencia, por fin", "en": "Chains with transparency, at last"},
+  "12_cinematica-sala-control.png": {"es": "Cinemática: sala de control", "en": "Cutscene: control room"},
+  "13_cinematica-tubo.png": {"es": "Cinemática: dentro del tubo", "en": "Cutscene: inside the tube"},
+  "wtf_01_pantallazo-blanco.png": {"es": "Pantallazo blanco", "en": "White-out"},
+  "wtf_02_personaje-quemado.png": {"es": "Personaje quemado", "en": "Burnt-out character"},
+  "wtf_03_niebla-total.png": {"es": "Niebla total", "en": "Total fog"}
+}
